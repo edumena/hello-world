@@ -16,7 +16,7 @@ function box(x0,y0,z0,x1,y1,z1,color,o={}){
   m.position.set((xa+xb)/2,(z0+z1)/2,(ya+yb)/2); m.castShadow=true; m.receiveShadow=true; scene.add(m); return m;
 }
 const CREAM=0xf1e8d6, TEAK=0xa8652a, GLASS=0x9fcbe0, STONE=0xcfc3ad, GREEN=0x5f9a4a, DARK=0x555555;
-const LX=5.5,BX=14.25,RX=45.0,TY=5.5,WL=22.0;
+const LX=5.5,BX=14.25,RX=42.0,TY=5.5,WL=19.0;
 const TF={O:(u,v)=>[LX+v,TY+WL-u], N:(u,v)=>[BX+u,TY+v], E:(u,v)=>[RX-v,TY+u]};
 function lbox(w,u0,u1,v0,v1,z0,z1,color,o){ const a=TF[w](u0,v0),b=TF[w](u1,v1); return box(a[0],a[1],z0,b[0],b[1],z1,color,o); }
 const seq=['S','C','S','S','C','S'];
@@ -35,29 +35,27 @@ function wing(w){
       u+=4;
     } else {
       // slot: stair from pool side (v=8.75) rising towards street, landing at +3.0
-      for(let i=0;i<17;i++){ const v1=8.75-i*0.28, v0=v1-0.28; lbox(w,u+0.9,u+2.1,v0,v1,0,(i+1)*0.1765,STONE); }
-      lbox(w,u,u+3,2.39,3.99,2.82,3.0,STONE);                    // landing +3.0
-      lbox(w,u+0.0,u+0.12,3.99,8.75,0,5.9,TEAK); lbox(w,u+2.88,u+3,3.99,8.75,0,5.9,TEAK); // slat side screens
-      lbox(w,u+0.9,u+0.96,3.99,8.75,2.9,3.8,TEAK,{transparent:true,opacity:0.0});
-      u+=3;
+      for(let i=0;i<17;i++){ const v1=8.75-i*0.28, v0=v1-0.28; lbox(w,u+0.15,u+1.35,v0,v1,0,(i+1)*0.1765,STONE); }
+      lbox(w,u,u+1.5,2.39,3.99,2.82,3.0,STONE);                    // landing +3.0
+      lbox(w,u+0.0,u+0.1,3.99,8.75,0,5.9,TEAK); lbox(w,u+1.4,u+1.5,3.99,8.75,0,5.9,TEAK); // slat side screens
+      u+=1.5;
     }
   }
-  lbox(w,0,22,-0.25,9.5,6.0,6.3,CREAM);                          // continuous roof slab with overhang to the pool side
+  lbox(w,0,19,-0.25,9.5,6.0,6.3,CREAM);                          // continuous roof slab with overhang to the pool side
 }
 ['O','N','E'].forEach(wing);
 // lobby, one storey, closes the U
-box(BX,27.5,0,36.25,36.1,3.8,CREAM); 
-box(BX,27.5,0,36.25,36.1,3.8,CREAM);
-box(BX-0.3,27.5-0.8,3.8,36.55,36.4,4.1,CREAM);
-box(BX+1,27.35,0.2,36.25-1,27.5,3.2,GLASS,{transparent:true,opacity:0.8});
+box(BX,24.5,0,33.25,34.5,3.8,CREAM);
+box(BX-0.3,24.5-0.4,3.8,33.55,34.8,4.1,CREAM);
+box(BX+1,24.35,0.2,33.25-1,24.5,3.2,GLASS,{transparent:true,opacity:0.8});
 // courtyard, deck, pool
-box(BX,14.25,0,36.25,27.5,0.05,STONE);
-box(16.25,15.75,0.05,34.25,27.5,0.1,0xd9bf94);
-box(19.25,18.75,-0.35,31.25,25.75,0.12,0x4fb7c9);
+box(BX,14.25,0,33.25,24.5,0.05,STONE);
+box(14.75,15.25,0.05,32.75,24.5,0.1,0xd9bf94);
+box(17.75,16.45,-0.35,29.75,22.45,0.12,0x4fb7c9);
 // parking + roads + ground
 box(-10,-10,-0.6,70,80,-0.05,0x6fa05c);
-box(14.25,36.4,-0.05,36.25,50,0.02,0x8a8a8a);
-box(20,42,0,32,47,0.03,0x4a4a4a);
+box(3,34.8,-0.05,44.5,40.5,0.02,0x8a8a8a);
+box(8.15,40.5,0,39.35,45.5,0.03,0x4a4a4a);
 // trees
 function tree(x,y,h,r){ box(x-0.15,y-0.15,0,x+0.15,y+0.15,h,0x6b4a2a); const s=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),M(0x4c8a3e)); s.position.set(x,h+r*0.6,y); s.castShadow=true; scene.add(s); }
 [[3,10],[3,24],[48,10],[48,24],[10,32],[40,32],[22,3],[30,3]].forEach(([x,y])=>tree(x,y,2.5,1.8));
