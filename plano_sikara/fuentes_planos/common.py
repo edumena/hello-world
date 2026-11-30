@@ -69,13 +69,12 @@ def suite_R(upper, screen=True):
     return ''.join(s)
 def slot(upper):
     s=[R(0,0,1.5,8.75,'#eceae4')]
-    s.append(R(0,2.39,1.5,1.6,'#d9d9d9' if upper else '#eceae4','#222' if upper else '#999',0.03 if upper else 0.02,'' if upper else 'stroke-dasharray="0.08 0.05"'))
-    s.append(R(0.15,3.99,1.2,4.76,'#e8e8e8','#222',0.03))
-    for i in range(1,17): s.append(L(0.15,3.99+i*0.28,1.35,3.99+i*0.28,0.012,'#777'))
-    # arrow (up direction = towards v smaller)
+    s.append(R(0,1.57,1.5,1.6,'#d9d9d9' if upper else '#eceae4','#222' if upper else '#999',0.03 if upper else 0.02,'' if upper else 'stroke-dasharray="0.08 0.05"'))
+    s.append(R(0.15,3.17,1.2,5.58,'#e8e8e8','#222',0.03))
+    for i in range(1,19): s.append(L(0.15,8.75-i*0.31,1.35,8.75-i*0.31,0.012,'#777'))
     ax=0.75
-    if upper: s.append(L(ax,4.6,ax,8.2,0.03,'#b3261e'));  s.append(f'<polygon points="{ax-0.14},{8.05} {ax+0.14},{8.05} {ax},{8.35}" fill="#b3261e"/>')
-    else: s.append(L(ax,8.2,ax,4.6,0.03,'#b3261e')); s.append(f'<polygon points="{ax-0.14},{4.75} {ax+0.14},{4.75} {ax},{4.45}" fill="#b3261e"/>')
+    if upper: s.append(L(ax,3.9,ax,8.3,0.03,'#b3261e')); s.append(f'<polygon points="{ax-0.14},{8.15} {ax+0.14},{8.15} {ax},{8.45}" fill="#b3261e"/>')
+    else: s.append(L(ax,8.3,ax,3.9,0.03,'#b3261e')); s.append(f'<polygon points="{ax-0.14},{4.05} {ax+0.14},{4.05} {ax},{3.75}" fill="#b3261e"/>')
     return ''.join(s)
 SEQ=['S','C','S','S','C','S']
 def wing_group(upper, matrix, stroke_scale=1):
